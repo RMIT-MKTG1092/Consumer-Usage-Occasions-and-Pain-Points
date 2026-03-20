@@ -1,573 +1,591 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consumer Usage, Occasions and Pain Points</title>
-    <style>
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: #24292e;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-            background-color: #ffffff;
-        }
-        .header {
-            background: #ffffff;
-            color: #8B0000;
-            padding: 30px;
-            border: 2px solid #8B0000;
-            border-radius: 10px;
-            margin-bottom: 30px;
-            text-align: center;
-        }
-        .header h1 {
-            margin: 0;
-            font-size: 2.5em;
-            font-weight: 600;
-            color: #8B0000;
-        }
-        .subtitle {
-            font-size: 1.1em;
-            margin-top: 10px;
-            color: #8B0000;
-            opacity: 0.8;
-        }
-        .form-container {
-            background: #f8f9fa;
-            border: 1px solid #e1e4e8;
-            border-radius: 10px;
-            padding: 30px;
-            margin-bottom: 30px;
-        }
-        .section {
-            background: white;
-            border: 1px solid #e1e4e8;
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 25px;
-        }
-        .section h2 {
-            color: #8B0000;
-            margin-top: 0;
-            font-size: 1.5em;
-            border-bottom: 2px solid #e1e4e8;
-            padding-bottom: 10px;
-        }
-        .section h3 {
-            color: #586069;
-            font-size: 1.2em;
-            margin-top: 25px;
-        }
-        .form-group {
-            margin-bottom: 20px;
-        }
-        label {
-            display: block;
-            font-weight: 600;
-            margin-bottom: 8px;
-            color: #24292e;
-        }
-        input[type="text"], textarea, select {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #d1d5da;
-            border-radius: 6px;
-            font-size: 14px;
-            font-family: inherit;
-            box-sizing: border-box;
-        }
-        input[type="text"]:focus, textarea:focus, select:focus {
-            outline: none;
-            border-color: #8B0000;
-            box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
-        }
-        textarea {
-            resize: vertical;
-            min-height: 100px;
-        }
-        .large-textarea {
-            min-height: 150px;
-        }
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-            background: white;
-        }
-        th, td {
-            border: 1px solid #d1d5da;
-            padding: 12px;
-            text-align: left;
-            vertical-align: top;
-        }
-        th {
-            background-color: #f6f8fa;
-            font-weight: 600;
-            color: #24292e;
-        }
-        td input, td select, td textarea {
-            border: none;
-            padding: 8px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-        .btn-container {
-            text-align: center;
-            margin: 30px 0;
-        }
-        .btn-red {
-            background: #8B0000;
-            color: white;
-            padding: 12px 24px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            margin: 0 10px;
-            transition: background-color 0.2s;
-        }
-        .btn-red:hover {
-            background: #A52A2A;
-        }
-        .instructions {
-            background: #fff3cd;
-            border: 1px solid #ffeaa7;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 25px;
-        }
-        .instructions h3 {
-            color: #856404;
-            margin-top: 0;
-        }
-        .checklist {
-            background: #d1ecf1;
-            border: 1px solid #bee5eb;
-            padding: 20px;
-            border-radius: 8px;
-            margin-top: 25px;
-        }
-        .checkbox-item {
-            margin: 8px 0;
-        }
-        .checkbox-item input[type="checkbox"] {
-            margin-right: 10px;
-            width: auto;
-        }
-        .prompt-questions {
-            background: #e7f3ff;
-            border-left: 4px solid #8B0000;
-            padding: 15px;
-            margin: 15px 0;
-        }
-        .prompt-questions h4 {
-            margin-top: 0;
-            color: #8B0000;
-        }
-        .gate1-box {
-            background: #fff5f5;
-            border: 2px solid #8B0000;
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
-        }
-        .gate1-box h4 {
-            color: #8B0000;
-            margin-top: 0;
-        }
-        .jtbd-format {
-            background: #f0f8ff;
-            border: 1px solid #b3d9ff;
-            padding: 15px;
-            border-radius: 6px;
-            margin: 10px 0;
-            font-style: italic;
-        }
-        @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-            .header h1 {
-                font-size: 2em;
-            }
-            table {
-                font-size: 14px;
-            }
-            th, td {
-                padding: 8px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consumer Usage, Occasions and Pain Points — Week 4</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f8;
+      color: #222;
+      margin: 0;
+      padding: 24px 16px 60px;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border-radius: 12px;
+      padding: 36px 40px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+
+    h1 { color: #ba372a; font-size: 1.6rem; margin-top: 0; margin-bottom: 4px; }
+    .course-label { color: #2c3e50; font-size: 0.9rem; margin-top: 0; margin-bottom: 28px; }
+
+    .info-box {
+      background: #f7fbff;
+      border: 1px solid #cfe3f6;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 0.92rem;
+      color: #2c3e50;
+    }
+
+    .warn-box {
+      background: #fff7f7;
+      border: 1px solid #f1c2c2;
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 24px;
+      font-size: 0.92rem;
+    }
+
+    h2 {
+      color: #ba372a;
+      font-size: 1.15rem;
+      margin-top: 32px;
+      margin-bottom: 6px;
+      border-bottom: 2px solid #f1d4cd;
+      padding-bottom: 6px;
+    }
+
+    h3 { color: #000054; font-size: 1rem; margin-top: 24px; margin-bottom: 6px; }
+
+    label { display: block; font-weight: bold; font-size: 0.9rem; margin-bottom: 5px; color: #333; }
+
+    .field-hint { font-size: 0.82rem; color: #666; margin-bottom: 6px; font-style: italic; }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: 'Times New Roman', Times, serif;
+      font-style: italic;
+      color: #444;
+      font-size: 0.95rem;
+      resize: vertical;
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+
+    textarea:focus, input[type="text"]:focus {
+      font-family: Arial, Helvetica, sans-serif;
+      font-style: normal;
+      color: #222;
+      border-color: #ba372a;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(186,55,42,0.1);
+    }
+
+    .field-group { margin-bottom: 20px; }
+
+    /* Occasion card */
+    .occasion-card {
+      background: #f9f9f9;
+      border: 1px solid #dde3e6;
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .occasion-card h3 {
+      color: #ba372a;
+      margin-top: 0;
+      font-size: 0.95rem;
+    }
+
+    .occasion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .occasion-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Pain point type badges */
+    .pain-type {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: bold;
+      margin-right: 6px;
+    }
+    .pt-functional { background: #cfe2ff; color: #084298; }
+    .pt-emotional  { background: #f8d7da; color: #842029; }
+    .pt-system     { background: #d1e7dd; color: #0a3622; }
+
+    /* JTBD cards */
+    .jtbd-card {
+      background: #fff8f6;
+      border: 1px solid #f1d4cd;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .jtbd-card label { color: #ba372a; }
+
+    .jtbd-format {
+      font-size: 0.82rem;
+      color: #666;
+      background: #f6f6f6;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 10px;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Checklist */
+    .checklist-box {
+      background: #f0f7ff;
+      border: 1px solid #cfe3f6;
+      border-radius: 8px;
+      padding: 16px 18px;
+      margin-top: 32px;
+      margin-bottom: 24px;
+    }
+
+    .checklist-box h3 { color: #084298; margin-top: 0; font-size: 0.95rem; }
+
+    .checklist-box label {
+      font-weight: normal;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .checklist-box input[type="checkbox"] {
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: #ba372a;
+      width: 16px;
+      height: 16px;
+    }
+
+    .btn-export {
+      display: inline-block;
+      background: #ba372a;
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: Arial, Helvetica, sans-serif;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .btn-export:hover { background: #9e2e23; }
+
+    footer {
+      text-align: center;
+      font-size: 0.75rem;
+      color: #aaa;
+      margin-top: 36px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+    }
+  </style>
 </head>
 <body>
-    <div class="header">
-        <h1>Consumer Usage, Occasions and Pain Points</h1>
-        <div class="subtitle">From broad personas to actionable context</div>
+<div class="container">
+
+  <h1>Consumer Usage, Occasions and Pain Points</h1>
+  <p class="course-label">Product Innovation and Management — MKTG1092, Week 4 — Activity 4.8</p>
+
+  <div class="info-box">
+    <strong>What this form is for:</strong> This activity produces the Consumer Insights section of Assessment 1. You will define your target consumer segment, map their real-world usage occasions, identify specific pain points and tensions, write JTBD statements, and extract the non-negotiable requirements that will anchor your innovation brief in Activity 4.9. Work through each section in order — each one builds on the one before it.
+  </div>
+
+  <div class="warn-box">
+    <strong>Before you begin — have these documents open:</strong>
+    <ul style="margin: 6px 0 0; padding-left: 18px;">
+      <li><strong>Activity 4.6 Category Segment Sizing export</strong> — your chosen product segment defines who is in scope for this consumer analysis</li>
+      <li><strong>Activity 4.7 Competitor Gap and White-Space Map export</strong> — your white-space opportunity and the gaps in your competitor table point directly to the pain points worth investigating here</li>
+      <li><strong>Week 2 Scoping Worksheet export</strong> — your early consumer segment work and JTBD notes are the starting point for the segment definition in Section 1</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 1: CONSUMER SEGMENT -->
+  <h2>Section 1: Consumer segment definition</h2>
+
+  <div class="field-group">
+    <label for="seg-definition">Define your target consumer segment in one behaviour-based sentence</label>
+    <p class="field-hint">Do not define by demographics alone. Describe who they are by what they do, what they care about, and what situation they are in. Aim for 25 to 40 words — specific enough to be meaningful, broad enough to represent a real segment rather than one individual.</p>
+    <textarea id="seg-definition" rows="3" placeholder="Describe your target consumer by their behaviour, values, and context — not just age or gender..."></textarea>
+  </div>
+
+  <div class="field-group">
+    <label for="seg-connection">How does this consumer connect to the product segment and white-space you identified in Activities 4.6 and 4.7?</label>
+    <p class="field-hint">Two to three sentences explaining why this consumer is the right target for the opportunity you have identified. Reference your segment choice and your white-space argument specifically.</p>
+    <textarea id="seg-connection" rows="4" placeholder="Explain the link between this consumer segment and the product segment and white space from your earlier activities..."></textarea>
+  </div>
+
+  <!-- SECTION 2: USAGE OCCASIONS -->
+  <h2>Section 2: Usage occasions</h2>
+  <p style="font-size: 0.9rem; color: #444; margin-bottom: 16px;">Map three to five key occasions in which your target consumer uses — or considers using — a product in your chosen segment. For each occasion, describe all four dimensions below. Occasions should be specific and observable — a real situation with a real setting, trigger, and constraint.</p>
+
+  <!-- Occasion 1 -->
+  <div class="occasion-card">
+    <h3>Occasion 1 (required)</h3>
+    <div class="field-group">
+      <label for="oc1-name">Occasion name (give it a short descriptive label)</label>
+      <input type="text" id="oc1-name" placeholder="e.g. Rushed weekday morning load..." />
     </div>
-
-    <div class="instructions">
-        <h3>Instructions</h3>
-        <p><strong>Purpose:</strong> Capture where, when and why people use products in your category, the frictions they feel, and the trade-offs they make. This turns a loose persona into specific requirements for design and technology.</p>
-        <p><strong>Reminder:</strong> Bring your chosen product segment from the previous activity. Here you sharpen the consumer segment context and Jobs to be Done with evidence.</p>
-        <p><strong>Note:</strong> On this page the word segment means consumer segment unless we explicitly write product segment.</p>
+    <div class="occasion-grid">
+      <div class="field-group">
+        <label for="oc1-setting">Setting and time</label>
+        <p class="field-hint">Where is the consumer? What time is it? What else is happening around them?</p>
+        <textarea id="oc1-setting" rows="3" placeholder="Describe the physical setting and timing..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc1-trigger">Trigger</label>
+        <p class="field-hint">What causes the consumer to reach for a product in this moment? Is it planned or unexpected?</p>
+        <textarea id="oc1-trigger" rows="3" placeholder="Describe what triggers the need in this occasion..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc1-constraint">Main constraint</label>
+        <p class="field-hint">What limits what the consumer can do? Time, space, mess tolerance, privacy, cost?</p>
+        <textarea id="oc1-constraint" rows="3" placeholder="Describe the key constraint in this occasion..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc1-outcome">What a successful outcome looks like</label>
+        <p class="field-hint">Not what the product does — what the consumer would say they needed to happen.</p>
+        <textarea id="oc1-outcome" rows="3" placeholder="Describe what success looks like from the consumer's point of view..."></textarea>
+      </div>
     </div>
+  </div>
 
-    <form id="usageForm" class="form-container">
-        <div class="section">
-            <h2>Student Information</h2>
-            <div class="form-group">
-                <label for="studentName">Student Name:</label>
-                <input type="text" id="studentName" name="studentName" required>
-            </div>
-            <div class="form-group">
-                <label for="studentId">Student ID:</label>
-                <input type="text" id="studentId" name="studentId" required>
-            </div>
-            <div class="form-group">
-                <label for="submissionDate">Submission Date:</label>
-                <input type="text" id="submissionDate" name="submissionDate" value="Monday, August 11, 2025" required>
-            </div>
-        </div>
+  <!-- Occasion 2 -->
+  <div class="occasion-card">
+    <h3>Occasion 2 (required)</h3>
+    <div class="field-group">
+      <label for="oc2-name">Occasion name</label>
+      <input type="text" id="oc2-name" placeholder="Give this occasion a short descriptive label..." />
+    </div>
+    <div class="occasion-grid">
+      <div class="field-group">
+        <label for="oc2-setting">Setting and time</label>
+        <textarea id="oc2-setting" rows="3" placeholder="Setting and timing..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc2-trigger">Trigger</label>
+        <textarea id="oc2-trigger" rows="3" placeholder="What triggers the need..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc2-constraint">Main constraint</label>
+        <textarea id="oc2-constraint" rows="3" placeholder="Key constraint..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc2-outcome">What a successful outcome looks like</label>
+        <textarea id="oc2-outcome" rows="3" placeholder="Successful outcome from consumer's view..."></textarea>
+      </div>
+    </div>
+  </div>
 
-        <div class="section">
-            <h2>Step 1: Consumer Segment Definition</h2>
-            <div class="form-group">
-                <label for="consumerSegment">Consumer Segment (one line, behavior-based):</label>
-                <input type="text" id="consumerSegment" name="consumerSegment" placeholder="Define your consumer segment based on behavior patterns..." required>
-            </div>
-            <div class="form-group">
-                <label for="productSegment">Product Segment (from previous activity):</label>
-                <input type="text" id="productSegment" name="productSegment" placeholder="Enter your chosen product segment from Week 4.7..." required>
-            </div>
-        </div>
+  <!-- Occasion 3 -->
+  <div class="occasion-card">
+    <h3>Occasion 3 (required)</h3>
+    <div class="field-group">
+      <label for="oc3-name">Occasion name</label>
+      <input type="text" id="oc3-name" placeholder="Give this occasion a short descriptive label..." />
+    </div>
+    <div class="occasion-grid">
+      <div class="field-group">
+        <label for="oc3-setting">Setting and time</label>
+        <textarea id="oc3-setting" rows="3" placeholder="Setting and timing..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc3-trigger">Trigger</label>
+        <textarea id="oc3-trigger" rows="3" placeholder="What triggers the need..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc3-constraint">Main constraint</label>
+        <textarea id="oc3-constraint" rows="3" placeholder="Key constraint..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc3-outcome">What a successful outcome looks like</label>
+        <textarea id="oc3-outcome" rows="3" placeholder="Successful outcome from consumer's view..."></textarea>
+      </div>
+    </div>
+  </div>
 
-        <div class="section">
-            <h2>Step 2: Occasions Mapping</h2>
-            <div class="prompt-questions">
-                <h4>Consider These Elements:</h4>
-                <ul>
-                    <li>Day parts, locations, companions</li>
-                    <li>Triggers and rituals (e.g., commute, gym, study, travel)</li>
-                    <li>Constraints (e.g., time, storage, privacy, mess)</li>
-                </ul>
-            </div>
-            
-            <h3>Occasions Map</h3>
-            <table id="occasionsMatrix">
-                <thead>
-                    <tr>
-                        <th>Occasion</th>
-                        <th>Context and Constraints</th>
-                        <th>Observed Behavior</th>
-                        <th>Implication for Design or Technology</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><input type="text" name="occasion1_name" placeholder="e.g., morning routine, commute, travel"></td>
-                        <td><textarea name="occasion1_context" placeholder="e.g., time pressure, storage limits, privacy"></textarea></td>
-                        <td><textarea name="occasion1_behavior" placeholder="e.g., workarounds, skips, repeats, hacks"></textarea></td>
-                        <td><textarea name="occasion1_implication" placeholder="e.g., portable format, quick use, no mess"></textarea></td>
-                    </tr>
-                    <tr>
-                        <td><input type="text" name="occasion2_name" placeholder="Second occasion"></td>
-                        <td><textarea name="occasion2_context" placeholder="Context details"></textarea></td>
-                        <td><textarea name="occasion2_behavior" placeholder="Behavior"></textarea></td>
-                        <td><textarea name="occasion2_implication" placeholder="Implication"></textarea></td>
-                    </tr>
-                    <tr>
-                        <td><input type="text" name="occasion3_name" placeholder="Third occasion"></td>
-                        <td><textarea name="occasion3_context" placeholder="Context details"></textarea></td>
-                        <td><textarea name="occasion3_behavior" placeholder="Behavior"></textarea></td>
-                        <td><textarea name="occasion3_implication" placeholder="Implication"></textarea></td>
-                    </tr>
-                    <tr>
-                        <td><input type="text" name="occasion4_name" placeholder="Optional: Fourth occasion"></td>
-                        <td><textarea name="occasion4_context" placeholder="Context details"></textarea></td>
-                        <td><textarea name="occasion4_behavior" placeholder="Behavior"></textarea></td>
-                        <td><textarea name="occasion4_implication" placeholder="Implication"></textarea></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+  <!-- Occasion 4 (optional) -->
+  <div class="occasion-card">
+    <h3>Occasion 4 (optional)</h3>
+    <div class="field-group">
+      <label for="oc4-name">Occasion name</label>
+      <input type="text" id="oc4-name" placeholder="Optional — Give this occasion a short descriptive label..." />
+    </div>
+    <div class="occasion-grid">
+      <div class="field-group">
+        <label for="oc4-setting">Setting and time</label>
+        <textarea id="oc4-setting" rows="3" placeholder="Optional..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc4-trigger">Trigger</label>
+        <textarea id="oc4-trigger" rows="3" placeholder="Optional..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc4-constraint">Main constraint</label>
+        <textarea id="oc4-constraint" rows="3" placeholder="Optional..."></textarea>
+      </div>
+      <div class="field-group">
+        <label for="oc4-outcome">What a successful outcome looks like</label>
+        <textarea id="oc4-outcome" rows="3" placeholder="Optional..."></textarea>
+      </div>
+    </div>
+  </div>
 
-        <div class="section">
-            <h2>Step 3: Pain Points Analysis</h2>
-            <div class="prompt-questions">
-                <h4>Ask Yourself:</h4>
-                <ul>
-                    <li>What makes people stop, switch or hack the product in that occasion?</li>
-                    <li>What is hard to do, messy, slow or socially awkward?</li>
-                    <li>What would good enough look like in that moment?</li>
-                </ul>
-            </div>
-            
-            <h3>Pain Points and JTBD</h3>
-            <table id="painPointsMatrix">
-                <thead>
-                    <tr>
-                        <th>Pain Point</th>
-                        <th>Why It Matters to the Consumer Segment</th>
-                        <th>Design or Technology Response</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><textarea name="pain1_point" placeholder="Functional, emotional, or system pain"></textarea></td>
-                        <td><textarea name="pain1_impact" placeholder="Impact on usage or satisfaction"></textarea></td>
-                        <td><textarea name="pain1_response" placeholder="Must have requirement to test"></textarea></td>
-                    </tr>
-                    <tr>
-                        <td><textarea name="pain2_point" placeholder="Second pain"></textarea></td>
-                        <td><textarea name="pain2_impact" placeholder="Why it matters"></textarea></td>
-                        <td><textarea name="pain2_response" placeholder="Response"></textarea></td>
-                    </tr>
-                    <tr>
-                        <td><textarea name="pain3_point" placeholder="Third pain"></textarea></td>
-                        <td><textarea name="pain3_impact" placeholder="Why it matters"></textarea></td>
-                        <td><textarea name="pain3_response" placeholder="Response"></textarea></td>
-                    </tr>
-                    <tr>
-                        <td><textarea name="pain4_point" placeholder="Optional: Fourth pain"></textarea></td>
-                        <td><textarea name="pain4_impact" placeholder="Why it matters"></textarea></td>
-                        <td><textarea name="pain4_response" placeholder="Response"></textarea></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
+  <!-- SECTION 3: PAIN POINTS AND TENSIONS -->
+  <h2>Section 3: Pain points and tensions</h2>
+  <p style="font-size: 0.9rem; color: #444; margin-bottom: 10px;">Identify three to five specific pain points your target consumer experiences within the occasions above. For each one, name the type of pain and cite evidence. Then identify the key tension — the conflict between two things the consumer genuinely wants but cannot fully have at the same time.</p>
 
-        <div class="section">
-            <h2>Step 4: Jobs to be Done (JTBD) Statements</h2>
-            <div class="jtbd-format">
-                <strong>Format:</strong> When I [situation], I want [motivation], so I can [desired outcome].<br>
-                <strong>Alternative:</strong> When I [barrier], I want [capability], so I can [progress without cost or stress].
-            </div>
-            
-            <div class="form-group">
-                <label for="jtbd1">JTBD Statement 1:</label>
-                <textarea id="jtbd1" name="jtbd1" placeholder="When I [situation], I want [motivation], so I can [desired outcome]." required></textarea>
-            </div>
-            <div class="form-group">
-                <label for="jtbd2">JTBD Statement 2:</label>
-                <textarea id="jtbd2" name="jtbd2" placeholder="When I [barrier], I want [capability], so I can [progress without cost or stress]." required></textarea>
-            </div>
-            <div class="form-group">
-                <label for="jtbd3">JTBD Statement 3:</label>
-                <textarea id="jtbd3" name="jtbd3" placeholder="Additional JTBD statement..."></textarea>
-            </div>
-            <div class="form-group">
-                <label for="jtbd4">JTBD Statement 4 (Optional):</label>
-                <textarea id="jtbd4" name="jtbd4" placeholder="Additional JTBD statement..."></textarea>
-            </div>
-        </div>
+  <div style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; font-size: 0.82rem; align-items: center;">
+    <span class="pain-type pt-functional">Functional</span> <span style="color:#555;">The product fails to perform as needed in a real context</span>
+    <span class="pain-type pt-emotional" style="margin-left:10px;">Emotional</span> <span style="color:#555;">The product or using it makes the consumer feel something unwanted</span>
+    <span class="pain-type pt-system" style="margin-left:10px;">System / access</span> <span style="color:#555;">Friction is in the system around the product — cost, channel, information</span>
+  </div>
 
-        <div class="section">
-            <h2>Step 5: Non-negotiables for the Concept</h2>
-            <div class="gate1-box">
-                <h4>Gate 1 Lens</h4>
-                <ul>
-                    <li>JTBD distilled: "When I …, I want …, so I can …"</li>
-                    <li>Non-negotiables to brief design and technology</li>
-                    <li>Evidence that the pain is material for the consumer segment</li>
-                </ul>
-            </div>
-            
-            <div class="form-group">
-                <label for="nonNegotiables">Our concept must:</label>
-                <textarea id="nonNegotiables" name="nonNegotiables" class="large-textarea" placeholder="List the non-negotiable requirements for design and technology that remove the key pains..." required></textarea>
-            </div>
-            
-            <div class="form-group">
-                <label for="drivenBy">Driven by occasions and pains for this consumer segment:</label>
-                <textarea id="drivenBy" name="drivenBy" class="large-textarea" placeholder="Explain how the non-negotiables connect to the specific occasions and pain points identified for your consumer segment..." required></textarea>
-            </div>
-        </div>
+  <div class="field-group">
+    <label for="pain1">Pain point 1</label>
+    <p class="field-hint">Name the type (Functional / Emotional / System), describe the specific pain, and cite evidence. A consumer review, a market research finding, or an observation from your competitor analysis all count as evidence.</p>
+    <textarea id="pain1" rows="4" placeholder="Type: [Functional / Emotional / System] — Describe the pain point and cite evidence..."></textarea>
+  </div>
 
-        <div class="section">
-            <h2>Additional Analysis</h2>
-            <h3>Key Insights:</h3>
-            <div class="form-group">
-                <label for="keyInsights">Key insights from usage and pain point analysis:</label>
-                <textarea id="keyInsights" name="keyInsights" class="large-textarea" placeholder="Summarize key findings from your consumer usage and pain point analysis..."></textarea>
-            </div>
-            
-            <h3>Evidence Sources:</h3>
-            <div class="form-group">
-                <label for="evidenceSources">Sources for consumer behavior evidence:</label>
-                <textarea id="evidenceSources" name="evidenceSources" class="large-textarea" placeholder="Detail secondary sources, quick intercepts, or other research used. Include quotes or numbers where available."></textarea>
-            </div>
-            
-            <h3>References (Harvard Format):</h3>
-            <div class="form-group">
-                <label for="references">References:</label>
-                <textarea id="references" name="references" class="large-textarea" placeholder="List all sources used. Short quotes or numbers beat general claims. Link every assertion to a source."></textarea>
-            </div>
-        </div>
+  <div class="field-group">
+    <label for="pain2">Pain point 2</label>
+    <textarea id="pain2" rows="4" placeholder="Type: [Functional / Emotional / System] — Describe the pain point and cite evidence..."></textarea>
+  </div>
 
-        <div class="checklist">
-            <h3>Submission Checklist:</h3>
-            <div class="checkbox-item">
-                <input type="checkbox" id="check1"> <label for="check1">Consumer segment named in one line, behavior-based</label>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" id="check2"> <label for="check2">Priority occasions where product segment is used or avoided listed</label>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" id="check3"> <label for="check3">Pains and tensions captured from secondary sources or quick intercepts</label>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" id="check4"> <label for="check4">Two to four JTBD statements written using proper format</label>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" id="check5"> <label for="check5">Non-negotiables extracted for design or technology that remove pains</label>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" id="check6"> <label for="check6">Evidence provided that pain is material for consumer segment</label>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" id="check7"> <label for="check7">Short quotes or numbers included over general claims</label>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" id="check8"> <label for="check8">Every assertion linked to a source</label>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" id="check9"> <label for="check9">Analysis feeds target consumer analysis for Assessment 1</label>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" id="check10"> <label for="check10">Ready to export to Word for Assessment 1</label>
-            </div>
-        </div>
+  <div class="field-group">
+    <label for="pain3">Pain point 3</label>
+    <textarea id="pain3" rows="4" placeholder="Type: [Functional / Emotional / System] — Describe the pain point and cite evidence..."></textarea>
+  </div>
 
-        <div class="btn-container">
-            <button type="button" class="btn-red" onclick="exportToWord()">Export to Word</button>
-        </div>
-    </form>
+  <div class="field-group">
+    <label for="pain4">Pain point 4 (optional)</label>
+    <textarea id="pain4" rows="4" placeholder="Optional — Type: [Functional / Emotional / System] — Describe the pain point and cite evidence..."></textarea>
+  </div>
 
-    <script>
-        function exportToWord() {
-            const form = document.getElementById('usageForm');
-            const formData = new FormData(form);
-            
-            let output = `Consumer Usage, Occasions and Pain Points
-Student: ${formData.get('studentName')}
-Student ID: ${formData.get('studentId')}
-Date: ${formData.get('submissionDate')}
+  <div class="field-group">
+    <label for="key-tension">The key tension</label>
+    <p class="field-hint">A tension is a conflict between two things the consumer genuinely wants but cannot fully have at the same time. Describe it as: "The consumer wants [X] but also needs [Y] — and no existing product resolves both simultaneously." This is one of the most powerful insights you can bring to your opportunity argument.</p>
+    <textarea id="key-tension" rows="4" placeholder="Describe the core tension your consumer faces — the trade-off no existing product resolves..."></textarea>
+  </div>
 
-Consumer Segment Definition
-Consumer Segment: ${formData.get('consumerSegment')}
-Product Segment: ${formData.get('productSegment')}
+  <!-- SECTION 4: JTBD STATEMENTS -->
+  <h2>Section 4: Jobs to Be Done statements</h2>
+  <p style="font-size: 0.9rem; color: #444; margin-bottom: 14px;">Write two to four JTBD statements using the format below. Each statement should capture a distinct occasion and a distinct job — do not write variations of the same statement. Cover both functional and emotional job dimensions where you can.</p>
 
-Occasions Map
+  <div class="jtbd-card">
+    <label>JTBD Statement 1 (required)</label>
+    <div class="jtbd-format">Format: "When I [specific occasion or context], I want to [functional or emotional job], so I can [underlying progress or desired outcome]."</div>
+    <textarea id="jtbd1" rows="4" placeholder="When I..., I want to..., so I can..."></textarea>
+  </div>
 
-| Occasion | Context and Constraints | Observed Behavior | Implication for Design or Technology |
-|----------|------------------------|-------------------|-------------------------------------|`;
+  <div class="jtbd-card">
+    <label>JTBD Statement 2 (required)</label>
+    <div class="jtbd-format">Format: "When I [specific occasion or context], I want to [functional or emotional job], so I can [underlying progress or desired outcome]."</div>
+    <textarea id="jtbd2" rows="4" placeholder="When I..., I want to..., so I can..."></textarea>
+  </div>
 
-            // Add occasions matrix rows
-            for (let i = 1; i <= 4; i++) {
-                const occasion = formData.get(`occasion${i}_name`);
-                if (occasion) {
-                    output += `\n| ${occasion} | ${formData.get(`occasion${i}_context`)} | ${formData.get(`occasion${i}_behavior`)} | ${formData.get(`occasion${i}_implication`)} |`;
-                }
-            }
+  <div class="jtbd-card">
+    <label>JTBD Statement 3 (optional)</label>
+    <div class="jtbd-format">Format: "When I [specific occasion or context], I want to [functional or emotional job], so I can [underlying progress or desired outcome]."</div>
+    <textarea id="jtbd3" rows="4" placeholder="When I..., I want to..., so I can... (optional)"></textarea>
+  </div>
 
-            output += `
+  <div class="jtbd-card">
+    <label>JTBD Statement 4 (optional)</label>
+    <div class="jtbd-format">Format: "When I [specific occasion or context], I want to [functional or emotional job], so I can [underlying progress or desired outcome]."</div>
+    <textarea id="jtbd4" rows="4" placeholder="When I..., I want to..., so I can... (optional)"></textarea>
+  </div>
 
-Pain Points and JTBD
+  <!-- SECTION 5: NON-NEGOTIABLES -->
+  <h2>Section 5: Non-negotiable requirements</h2>
 
-| Pain Point | Why It Matters to the Consumer Segment | Design or Technology Response |
-|------------|---------------------------------------|------------------------------|`;
+  <div class="field-group">
+    <label for="non-negs">What must the product absolutely do to resolve the consumer's most important jobs?</label>
+    <p class="field-hint">Extract three to five non-negotiable requirements directly from your pain points and JTBD statements. These are design requirements — practical, evidence-linked, and specific enough to brief a designer or technologist. Each one should be traceable back to at least one pain point or JTBD statement above. These requirements carry forward directly into Activity 4.9.</p>
+    <textarea id="non-negs" rows="6" placeholder="List three to five non-negotiable product requirements, each linked to a specific pain point or JTBD statement above..."></textarea>
+  </div>
 
-            // Add pain points matrix rows
-            for (let i = 1; i <= 4; i++) {
-                const pain = formData.get(`pain${i}_point`);
-                if (pain) {
-                    output += `\n| ${pain} | ${formData.get(`pain${i}_impact`)} | ${formData.get(`pain${i}_response`)} |`;
-                }
-            }
+  <div class="field-group">
+    <label for="consumer-sources">Key sources for this section (Harvard format)</label>
+    <p class="field-hint">List the sources that support your pain point claims. Consumer reviews, market research reports, academic papers on consumer behaviour — all are valid. At least two sources required. Use Harvard referencing. See the <a href="https://www.rmit.edu.au/students/study-support/study-and-learning-centre/resources/referencing" target="_blank" rel="noopener" style="color: #ba372a;">RMIT EasyCite guide</a> if needed.</p>
+    <textarea id="consumer-sources" rows="4" placeholder="List your sources in Harvard format, one per line..."></textarea>
+  </div>
 
-            output += `
+  <!-- CHECKLIST -->
+  <div class="checklist-box">
+    <h3>Before you export — check these off</h3>
+    <label><input type="checkbox" /> My consumer segment definition is behaviour-based — it describes what the consumer does and cares about, not just their demographics</label>
+    <label><input type="checkbox" /> I have mapped at least three usage occasions, each with a specific setting, trigger, constraint, and desired outcome</label>
+    <label><input type="checkbox" /> I have identified at least three pain points and named the type (Functional / Emotional / System) for each one</label>
+    <label><input type="checkbox" /> Each pain point is supported by evidence — a consumer review, a market finding, or an observation from my competitor analysis</label>
+    <label><input type="checkbox" /> I have described the key tension — the trade-off no existing product resolves</label>
+    <label><input type="checkbox" /> I have written at least two JTBD statements using the correct format, each covering a distinct occasion and job</label>
+    <label><input type="checkbox" /> My JTBD statements describe consumer jobs and desired progress — not product features</label>
+    <label><input type="checkbox" /> I have listed three to five non-negotiable requirements that are traceable to my pain points and JTBD statements</label>
+    <label><input type="checkbox" /> I have listed at least two sources in Harvard format</label>
+    <label><input type="checkbox" /> I have saved this export in my Assessment 1 working folder</label>
+  </div>
 
-JTBD Statements`;
+  <button class="btn-export" onclick="exportToWord()">Export to Word</button>
 
-            // Add JTBD statements
-            for (let i = 1; i <= 4; i++) {
-                const jtbd = formData.get(`jtbd${i}`);
-                if (jtbd) {
-                    output += `\n${i}. ${jtbd}`;
-                }
-            }
+  <footer>
+    <p>© RMIT University 2026 — MKTG1092 Product Innovation and Management<br>
+    Activity 4.8: Consumer Usage, Occasions and Pain Points</p>
+  </footer>
 
-            output += `
+</div>
 
-Non-negotiables for the Concept
+<script>
+const STORAGE_KEY = 'mktg1092_w4_activity48';
 
-Our concept must: ${formData.get('nonNegotiables')}
+function saveAll() {
+  const data = {};
+  document.querySelectorAll('[id]').forEach(el => {
+    if (!el.id) return;
+    if (el.tagName === 'TEXTAREA' || el.type === 'text') {
+      data[el.id] = el.value;
+    }
+  });
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch(e) {}
+}
 
-Driven by occasions and pains for this consumer segment: ${formData.get('drivenBy')}
+function loadAll() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+    Object.keys(data).forEach(key => {
+      const el = document.getElementById(key);
+      if (el && data[key]) el.value = data[key];
+    });
+  } catch(e) {}
+}
 
-Key Insights
-${formData.get('keyInsights')}
+document.addEventListener('input', saveAll);
+document.addEventListener('change', saveAll);
+document.addEventListener('DOMContentLoaded', loadAll);
 
-Evidence Sources
-${formData.get('evidenceSources')}
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? (el.value || '').trim() : '';
+}
 
-References
-${formData.get('references')}`;
+function field(label, value) {
+  if (!value) return '';
+  return `
+    <h3 style="font-family:Arial,sans-serif;font-size:12pt;font-weight:bold;color:#000054;margin-top:18px;margin-bottom:4px;">${label}</h3>
+    <p style="font-family:Arial,sans-serif;font-size:12pt;color:#222;margin:0 0 8px;white-space:pre-wrap;">${value}</p>`;
+}
 
-            if (output) {
-                // Create a blob with the content
-                const blob = new Blob([output], { type: 'application/msword' });
-                const url = URL.createObjectURL(blob);
-                
-                // Create a temporary link and click it to download
-                const link = document.createElement('a');
-                link.href = url;
-                link.download = 'Consumer_Usage_Occasions_Pain_Points.doc';
-                document.body.appendChild(link);
-                link.click();
-                document.body.removeChild(link);
-                URL.revokeObjectURL(url);
-                
-                alert('Analysis exported to Word document!');
-            } else {
-                alert('Please fill out the form first.');
-            }
-        }
+function occasionBlock(n, label) {
+  const name = val('oc' + n + '-name');
+  if (!name) return '';
+  const setting    = val('oc' + n + '-setting');
+  const trigger    = val('oc' + n + '-trigger');
+  const constraint = val('oc' + n + '-constraint');
+  const outcome    = val('oc' + n + '-outcome');
+  return `
+    <h3 style="font-family:Arial,sans-serif;font-size:12pt;font-weight:bold;color:#000054;margin-top:18px;margin-bottom:6px;">${label}: ${name}</h3>
+    <table style="width:100%;border-collapse:collapse;margin-bottom:10px;">
+      <tr>
+        <td style="font-family:Arial,sans-serif;font-size:11pt;font-weight:bold;padding:6px 8px;border:1px solid #bcbcbc;background:#f0f0f0;width:25%;">Setting and time</td>
+        <td style="font-family:Arial,sans-serif;font-size:11pt;padding:6px 8px;border:1px solid #bcbcbc;">${setting}</td>
+      </tr>
+      <tr>
+        <td style="font-family:Arial,sans-serif;font-size:11pt;font-weight:bold;padding:6px 8px;border:1px solid #bcbcbc;background:#f0f0f0;">Trigger</td>
+        <td style="font-family:Arial,sans-serif;font-size:11pt;padding:6px 8px;border:1px solid #bcbcbc;">${trigger}</td>
+      </tr>
+      <tr>
+        <td style="font-family:Arial,sans-serif;font-size:11pt;font-weight:bold;padding:6px 8px;border:1px solid #bcbcbc;background:#f0f0f0;">Main constraint</td>
+        <td style="font-family:Arial,sans-serif;font-size:11pt;padding:6px 8px;border:1px solid #bcbcbc;">${constraint}</td>
+      </tr>
+      <tr>
+        <td style="font-family:Arial,sans-serif;font-size:11pt;font-weight:bold;padding:6px 8px;border:1px solid #bcbcbc;background:#f0f0f0;">Successful outcome</td>
+        <td style="font-family:Arial,sans-serif;font-size:11pt;padding:6px 8px;border:1px solid #bcbcbc;">${outcome}</td>
+      </tr>
+    </table>`;
+}
 
-        // Auto-save to localStorage
-        function saveFormData() {
-            const form = document.getElementById('usageForm');
-            const formData = new FormData(form);
-            const data = {};
-            for (let [key, value] of formData.entries()) {
-                data[key] = value;
-            }
-            localStorage.setItem('usageAnalysis', JSON.stringify(data));
-        }
+function exportToWord() {
+  const occasions = [1,2,3,4].map((n,i) =>
+    occasionBlock(n, 'Occasion ' + n)
+  ).join('');
 
-        // Load saved data
-        function loadFormData() {
-            const savedData = localStorage.getItem('usageAnalysis');
-            if (savedData) {
-                const data = JSON.parse(savedData);
-                for (let key in data) {
-                    const element = document.querySelector(`[name="${key}"]`);
-                    if (element) {
-                        element.value = data[key];
-                    }
-                }
-            }
-        }
+  const painsHtml = [1,2,3,4].map(n => {
+    const p = val('pain' + n);
+    if (!p) return '';
+    return `<p style="font-family:Arial,sans-serif;font-size:12pt;color:#222;margin:0 0 8px;white-space:pre-wrap;"><strong>Pain point ${n}:</strong> ${p}</p>`;
+  }).join('');
 
-        // Save form data on input
-        document.getElementById('usageForm').addEventListener('input', saveFormData);
+  const jtbdHtml = [1,2,3,4].map(n => {
+    const j = val('jtbd' + n);
+    if (!j) return '';
+    return `<p style="font-family:Arial,sans-serif;font-size:12pt;color:#222;margin:0 0 10px;white-space:pre-wrap;border-left:3px solid #ba372a;padding-left:10px;">${j}</p>`;
+  }).join('');
 
-        // Load saved data on page load
-        window.addEventListener('load', loadFormData);
-    </script>
+  const html = `
+    <html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word">
+    <head><meta charset="UTF-8">
+    <style>
+      body { font-family: Arial, sans-serif; font-size: 12pt; color: #222222; margin: 2cm; }
+      h1 { font-size: 14pt; font-weight: bold; color: #ba372a; }
+      h2 { font-size: 13pt; font-weight: bold; color: #ba372a; margin-top: 24pt; }
+      h3 { font-size: 12pt; font-weight: bold; color: #000054; }
+      table { border-collapse: collapse; width: 100%; margin-top: 8pt; }
+      th, td { font-size: 11pt; padding: 6px 8px; border: 1px solid #bcbcbc; }
+      th { font-weight: bold; background: #f0f0f0; }
+    </style>
+    </head><body>
+    <h1>Consumer Usage, Occasions and Pain Points — Week 4</h1>
+    <p style="font-size:10pt;color:#555;">Product Innovation and Management — MKTG1092 | Activity 4.8 | © RMIT University 2026</p>
+
+    <h2>Section 1: Consumer segment definition</h2>
+    ${field('Consumer segment', val('seg-definition'))}
+    ${field('Connection to segment and white-space from Activities 4.6 and 4.7', val('seg-connection'))}
+
+    <h2>Section 2: Usage occasions</h2>
+    ${occasions}
+
+    <h2>Section 3: Pain points and tensions</h2>
+    ${painsHtml}
+    ${field('Key tension', val('key-tension'))}
+
+    <h2>Section 4: Jobs to Be Done statements</h2>
+    ${jtbdHtml}
+
+    <h2>Section 5: Non-negotiable requirements</h2>
+    ${field('Non-negotiable product requirements', val('non-negs'))}
+    ${field('Key sources', val('consumer-sources'))}
+
+    </body></html>`;
+
+  const blob = new Blob(['\uFEFF' + html], { type: 'application/msword' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Consumer-Usage-Occasions-Pain-Points-Week4.doc';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
 </body>
 </html>
